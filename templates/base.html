@@ -9,23 +9,26 @@
 </head>
 <body>
     <header class="site-header">
-        <nav>
-            <a href="{% url 'inicio' %}">Inicio</a>
-            <a href="{% url 'lista_productos' %}">Productos</a>
-            <a href="{% url 'lista_categorias' %}">Categorías</a>
-            <a href="{% url 'lista_clientes' %}">Clientes</a>
-            <a href="{% url 'inicio' %}" class="logo">Mi Proyecto</a>
-            {% if user.is_authenticated %}
-            <span>Hola, {{ user.username }}</span>
-            <a href="{% url 'dashboard' %}">Dashboard</a>
-            <span style="color:#38bdf8;">�� {{ user.username }}</span>
-            <a href="{% url 'dashboard' %}">Dashboard</a>
-            <a href="{% url 'logout' %}">Salir</a>
-            {% else %}
-            <a href="{% url 'login' %}">Entrar</a>
-            {% endif %}
-        </nav>
-    </header>
+  <a href="{% url 'inicio' %}" class="logo">Mi Proyecto</a>
+  
+  <nav class="main-nav">
+    <ul>
+      <li><a href="{% url 'inicio' %}">Inicio</a></li>
+      <li><a href="{% url 'lista_productos' %}">Productos</a></li>
+      <li><a href="{% url 'lista_categorias' %}">Categorías</a></li>
+      <li><a href="{% url 'lista_clientes' %}">Clientes</a></li>
+      
+      {% if user.is_authenticated %}
+        <li><span style="color:#38bdf8;">👋 {{ user.username }}</span></li>
+        <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+        <li><a href="{% url 'logout' %}">Salir</a></li>
+      {% else %}
+        <li><a href="{% url 'login' %}">Entrar</a></li>
+      {% endif %}
+    </ul>
+  </nav>
+</header>
+
     <main class="container">
         {% if messages %}
             <ul class="messages">
